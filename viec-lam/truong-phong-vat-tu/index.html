@@ -406,16 +406,16 @@ var SV = {
     {id: 'gd', h: 'Bạn đã có gia đình chưa? Định hướng của bạn trong 6 tháng, 1 năm sắp tới là gì?', loai: 'dai'},
     {id: 'pm', h: 'Bạn đã từng dùng phần mềm gì trong công việc? Không dùng thì cũng cứ ghi ra nhé.', loai: 'ngan'},
     {id: 'ai', h: 'Bạn có biết, có rành về AI không? Nếu AI hiện tại là 10 điểm thì bạn tự chấm mình bao nhiêu điểm?', loai: 'ngan', goiY: 'Ví dụ: có dùng ChatGPT soạn email, tự chấm 6/10'},
+    {id: 'vb', h: 'Hiện tại bạn có vướng bận công việc gì khác không? Bạn có đang làm thêm, nhận việc ngoài (freelancer) hay kinh doanh riêng song song không? Nếu có, bạn ghi rõ là việc gì và mỗi ngày mất khoảng bao nhiêu thời gian nhé.', loai: 'dai', rong: 3},
     SV_CHUNG[0], SV_CHUNG[1], SV_CHUNG[2],
     {id: 'hieu', h: 'Bạn hiểu gì về công ty chúng tôi?', loai: 'dai'}
   ],
   kt: [KN_KT,
     {id: 'ph', h: 'Bạn đã tự làm những phần hành nào? (chọn nhiều)', loai: 'nhieu', opts: ['Hóa đơn đầu vào, đầu ra', 'Công nợ', 'Thanh toán, ngân hàng', 'Kế toán kho', 'Hàng nhập khẩu', 'Giá thành', 'Kê khai thuế', 'Khóa sổ, báo cáo tài chính'], khac: true},
     {id: 'cm', h: 'Bạn đã dùng phần mềm kế toán nào (MISA, Fast…)? Ở công ty ngành gì, quy mô doanh thu khoảng bao nhiêu?', loai: 'ngan', goiY: 'Ví dụ: MISA AMIS, công ty thương mại sắt thép, 5 tỷ/tháng'},
-    {id: 'ai', h: 'Bạn đã dùng AI (ChatGPT, Claude…) trong công việc chưa? Dùng vào việc gì?', loai: 'ngan'},
-    {id: 'nghi', h: 'Vì sao bạn nghỉ (hoặc muốn nghỉ) chỗ làm gần nhất?', loai: 'ngan'}
+    {id: 'nghi', h: 'Vì sao bạn nghỉ (hoặc muốn nghỉ) chỗ làm gần nhất?', loai: 'ngan'},
+    {id: 'vb', h: 'Hiện tại bạn có vướng bận công việc gì khác không? Bạn có đang làm thêm, nhận việc ngoài (freelancer) hay kinh doanh riêng song song không? Nếu có, bạn ghi rõ là việc gì và mỗi ngày mất khoảng bao nhiêu thời gian nhé.', loai: 'dai', rong: 3}
   ].concat(SV_CHUNG, [
-    {id: 'th', h: 'Tình huống: số tồn kho trên phần mềm lệch với thực tế, bạn làm gì? (2–3 câu)', loai: 'dai'},
     {id: 'hd', h: 'Tình huống: khách đã nhận hàng, Kinh doanh nhờ bạn xuất hóa đơn ngay nhưng đơn bán chưa được duyệt trên phần mềm. Bạn xử lý thế nào? (2–3 câu)', loai: 'dai'},
     {id: 'gt', h: 'Tình huống: khách đến xem hàng tại kho, đồng ý lấy hàng và thanh toán phần tiền còn lại. Lúc này, giấy tờ, văn bản nào bạn cần giao cho Kinh doanh là quan trọng nhất?', loai: 'dai'},
     {id: 'gh', h: 'Tình huống: đơn hàng 1,5 tỷ đồng giao cho khách ở Vũng Tàu. Hàng đã đủ ở kho; biên bản giao nhận, hợp đồng, CO, CQ đã có; sáng mai xe giao tới kho của khách. Khách còn phải thanh toán 50% giá trị đơn hàng. Ở vị trí {VT}, bạn cần lưu ý những gì? Hãy nói rõ.', loai: 'dai'},
@@ -429,7 +429,6 @@ var VT_TN = [
   {id: 'tn2', h: 'Khi nhận hàng không đúng quy cách hoặc sai thông số kỹ thuật so với đơn đặt hàng, bạn sẽ giải quyết ra sao để vẫn bảo đảm tiến độ giao hàng và vẫn đúng hàng?', loai: 'dai'},
   {id: 'tn3', h: 'Xích neo có giá trị lớn, kích thước cồng kềnh và giá biến động mạnh theo giá thép thế giới. Làm thế nào để bạn vừa luôn có sẵn vật tư thay thế khi tàu vào cảng đột xuất, vừa không làm đọng vốn quá nhiều ở kho công ty?', loai: 'dai'},
   {id: 'tn4', h: 'Nếu nhà cung cấp quen thuộc liên tục báo giá cao hơn thị trường, với lý do giá thép tăng, chi phí kiểm định cao, bạn sẽ dùng những cách gì để vẫn đàm phán giảm được chi phí cho công ty?', loai: 'dai'},
-  {id: 'tn5', h: 'Theo bạn, một nhân viên mua hàng giỏi cần tạo ra giá trị gì cho công ty?', loai: 'dai'},
   {id: 'tn6', h: 'Bạn là người đi mua hàng thương mại cho công ty khi có đơn hàng phát sinh từ phòng kinh doanh. Theo bạn, khi giao tiếp với nhà cung cấp, bạn nên ở cương vị người có quyền tự mua, tự bán (vừa là kinh doanh, vừa là mua hàng), hay chỉ ở cương vị người thuần đi mua? Tại sao?', loai: 'dai'},
   {id: 'tn7', h: 'Bạn đi mua món hàng A cho công ty. Món hàng này bạn biết rất rõ, gần như 90–95%. Bạn đã xác định được nhà cung cấp cần mua, nhưng cần làm rõ các thông số trước khi chốt mua. Theo bạn, nên lấy báo giá và trả giá trước khi đo đạc, nghiệm thu thực tế, hay nghiệm thu, đo đạc rồi mới trả giá? Tại sao?', loai: 'dai'},
   {id: 'tn8', h: 'Theo bạn, quy trình thanh toán khi mua hàng trong nước là như thế nào? Bạn hãy kể ngắn gọn, đầy đủ, từ A đến Z.', loai: 'dai', rong: 12},
